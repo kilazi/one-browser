@@ -8,6 +8,7 @@ Checks, per page:
   - images that did not decode, after scrolling the whole page so lazy-loaded images load first
     (a loading="lazy" image below the fold reports naturalWidth 0 until it is scrolled near,
     which would otherwise be a false alarm)
+  - an HTTP error status (4xx/5xx) for the page itself
   - horizontal scroll at the viewport width (390 px by default)
   - console errors and uncaught page errors (a missing /favicon.ico is ignored)
   - with --require: no images at all, no <form>, no submit button
@@ -66,7 +67,7 @@ def check_page(pg, url, width=390, require=(), timeout=45000):
     pg.on("pageerror", on_pageerror)
     try:
         try:
-            pg.goto(url, wait_until="networkidle", timeout=timeout)
+            resp = pg.goto(url, wait_until="networkidle", timeout=timeout)
         except Exception as e:
             return {"url": url, "ok": False, "problems": [f"load failed: {str(e).splitlines()[0][:90]}"]}
         pg.evaluate(SCROLL_AND_DECODE)
@@ -75,6 +76,9 @@ def check_page(pg, url, width=390, require=(), timeout=45000):
         pg.remove_listener("console", on_console)
         pg.remove_listener("pageerror", on_pageerror)
     bad = []
+    if resp is not None and resp.status >= 400:
+        bad.append(f"HTTP {resp.status}")
+        errors = [e for e in errors if "status of %d" % resp.status not in e or url.rstrip("/").split("/")[-1] not in e]
     if info["broken"]:
         names = ", ".join(s.rstrip("/").split("/")[-1] or s for s in info["broken"][:4])
         bad.append(f"{len(info['broken'])} broken image(s): {names}")

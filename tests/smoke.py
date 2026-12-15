@@ -103,6 +103,10 @@ try:
 
     out = subprocess.run([sys.executable, "-m", "one_browser", "qa", "--json", "--base", site, "good.html"],
                          capture_output=True, text=True, cwd=os.path.dirname(HERE), env=os.environ)
+    miss = []
+    qa.run([f"{site}/missing.html"], out=miss.append)
+    check("qa: a 404 page is reported as HTTP 404", miss[0].startswith("BAD") and "HTTP 404" in miss[0] and "console" not in miss[0], miss[0])
+
     check("cli qa --json --base works and exits 0", out.returncode == 0 and json.loads(out.stdout)[0]["ok"], out.stderr[-300:])
 finally:
     browser.stop()
