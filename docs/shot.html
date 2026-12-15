@@ -1,0 +1,6 @@
+<html><body style="margin:0;background:#1e1e1e"><pre style="font:15px/1.55 Menlo,monospace;color:#ddd;padding:22px 26px;margin:0;white-space:pre-wrap;width:1000px">
+<span style="color:#7ec699">$</span> one-browser qa --require form,submit --base http://localhost:8000 good.html broken.html
+<b class=ok>OK</b>  http://localhost:8000/good.html  imgs=2
+<b class=bad>BAD</b> http://localhost:8000/broken.html  imgs=1  1 broken image(s): teapot.webp; sideways scroll at 390px (page is 636px wide); no form; no submit button; 2 console error(s): Failed to load resource: the server responded with a status of 404 [teapot.webp]
+
+1 of 2 page(s) with problems</pre><style>.ok{color:#7ec699}.bad{color:#ff6b6b}</style></body></html>

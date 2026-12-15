@@ -1,0 +1,8 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blue Mug Co. - mugs</title><style>body{font-family:sans-serif;margin:16px}img{max-width:100%}.spacer{height:2400px}</style></head>
+<body><h1>Handmade mugs</h1><img src="mug.png" alt="a mug">
+<div class="spacer"></div>
+<img src="mug.png" loading="lazy" alt="a mug, below the fold">
+<form id="order" onsubmit="event.preventDefault();document.getElementById('done').textContent='thanks, '+document.getElementById('name').value">
+<input id="name" placeholder="your name"><button type="submit" id="send">Order</button></form>
+<p id="done"></p></body></html>

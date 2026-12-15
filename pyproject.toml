@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "one-browser"
+version = "0.1.0"
+description = "One long-lived logged-in Chrome for all your Playwright scripts: attach over CDP, background tabs, human pacing, phone page QA."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "Kilazi"}]
+requires-python = ">=3.8"
+dependencies = ["playwright>=1.40"]
+
+[project.urls]
+Homepage = "https://kilazi.com/wiki/one-browser/"
+Source = "https://github.com/kilazi/one-browser"
+
+[project.scripts]
+one-browser = "one_browser.cli:main"
+
+[tool.setuptools]
+packages = ["one_browser"]
